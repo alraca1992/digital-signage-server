@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Signage - Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Digital Signage</h1>
+    <button id="btnSettings" class="btn-icon" title="Ajustes">&#9881;</button>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Upload zone -->
+  <div id="dropZone" class="drop-zone">
+    <p>Arrastra archivos aqui o</p>
+    <label class="btn btn-primary">
+      Seleccionar archivos
+      <input type="file" id="fileInput" multiple accept="image/*,video/*" hidden>
+    </label>
+    <p class="hint">JPG, PNG, GIF, WEBP, MP4, WEBM, MOV (max 500MB)</p>
+    <div id="uploadProgress" class="progress hidden">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- Playlist -->
+  <section class="playlist-section">
+    <h2>Playlist <span id="itemCount" class="badge">0</span></h2>
+    <div id="playlistList" class="playlist-list"></div>
+    <p id="emptyMsg" class="empty-msg">No hay items. Sube imagenes o videos para comenzar.</p>
+  </section>
+
+  <!-- Settings modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Ajustes</h3>
+      <label>
+        Intervalo de refresco (segundos):
+        <input type="number" id="refreshInterval" min="10" value="300">
+      </label>
+      <div class="modal-actions">
+        <button id="btnSaveSettings" class="btn btn-primary">Guardar</button>
+        <button id="btnCloseSettings" class="btn">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
